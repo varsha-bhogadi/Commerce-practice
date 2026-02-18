@@ -1,0 +1,25 @@
+<html>
+<head>
+    <title>Orders</title>
+</head>
+<body>
+<h1>items</h1>
+<div id="orderinfo"></div>
+<script>
+    displayOrders();git
+    setInterval("displayOrders",2000);
+    function displayOrders(){
+        var div = document.getElementById("orderinfo");
+        var obj = new XMLHttpRequest();
+        //sending request to server
+        obj.open("GET","http://localhost:63342/Php-project/items.php",true);
+        obj.send();
+        obj.onreadystatechange = function (){
+            if(obj.readyState===4 && obj.status===200){
+                div.innerHTML=obj.responseText;
+            }
+        }
+    }
+</script>
+</body>
+</html>
