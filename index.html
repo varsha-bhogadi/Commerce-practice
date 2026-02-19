@@ -1,92 +1,96 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>cart Products</title>
- 
-<style>
- 
-body{
-    font-family:Arial;
-    background:#f4f4f4;
-    padding:20px;
-}
- h2{
-    text-align: center;
-    margin-top: 30px;
- }
-.container{
-    display:flex;
-    gap:20px;
-    justify-content:center;
-}
- 
-.card{
-    width:220px;
-    background:white;
-    padding:15px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,0.2);
-}
- 
-.product-img{
-    width:100%;
-    height:150px;
-    object-fit:cover;
-}
- 
-.product-name{
-    text-align:center;
-    margin:10px 0;
-}
- 
-.actions{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
- 
-button{
-    padding:6px 12px;
-    border:none;
-    background:green;
-    color:white;
-    border-radius:5px;
-    cursor:pointer;
-}
- 
-.removeBtn{
-    background:red;
-}
- 
-.heart{
-    font-size:22px;
-    color:gray;
-    cursor:pointer;
-}
- 
-.active{
-    color:red;
-}
- 
-table{
-    width:70%;
-    margin:20px auto;
-    border-collapse:collapse;
-    background:white;
-}
- 
-th,td{
-    border:1px solid #ccc;
-    padding:10px;
-    text-align:center;
-}
- 
-.cart-img{
-    width:60px;
-    height:60px;
-    object-fit:cover;
-}
- /* -------- confirm box --------*/
+    <title>cart Products</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 220px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product-name {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            background: green;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .removeBtn {
+            background: red;
+        }
+
+        .heart {
+            font-size: 22px;
+            color: gray;
+            cursor: pointer;
+        }
+
+        .active {
+            color: red;
+        }
+
+        table {
+            width: 70%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .cart-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+        }
+
+        /* -------- confirm box --------*/
         .modal {
             display: none;
             position: fixed;
@@ -114,70 +118,65 @@ th,td{
             border-radius: 5px;
             cursor: pointer;
         }
-
- 
-</style>
+    </style>
 </head>
- 
+
 <body>
- 
-<h2>Products</h2>
- 
-<div class="container">
- 
-<!-- PRODUCT 1 -->
-<div class="card">
-    <img src="images/mangoimage.jpeg" class="product-img">
-    <h3 class="product-name">Mango</h3>
- 
-    <div class="actions">
-        <button onclick="addToCart('Mango','images/mangoimage.jpeg',this)">
-            Add Cart
-        </button>
- 
-        <span class="heart"
-        onclick="toggleWishlist(this,'Mango','images/mangoimage.jpeg')">
-        ❤
-        </span>
+
+    <h2>Products</h2>
+
+    <div class="container">
+
+        <!-- PRODUCT 1 -->
+        <div class="card">
+            <img src="images/mangoimage.jpeg" class="product-img">
+            <h3 class="product-name">Mango</h3>
+
+            <div class="actions">
+                <button onclick="addToCart('Mango','images/mangoimage.jpeg',this)">
+                    Add Cart
+                </button>
+
+                <span class="heart" onclick="toggleWishlist(this,'Mango','images/mangoimage.jpeg')">
+                    ❤
+                </span>
+            </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="card">
+            <img src="images/appleimage.jpeg" class="product-img">
+            <h3 class="product-name">Apple</h3>
+
+            <div class="actions">
+                <button onclick="addToCart('Apple','images/appleimage.jpeg',this)">
+                    Add Cart
+                </button>
+
+                <span class="heart" onclick="toggleWishlist(this,'Apple','images/appleimage.jpeg')">
+                    ❤
+                </span>
+            </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="card">
+            <img src="images/bananaimage.jpeg" class="product-img">
+            <h3 class="product-name">Banana</h3>
+
+            <div class="actions">
+                <button onclick="addToCart('Banana','images/bananaimage.jpeg',this)">
+                    Add Cart
+                </button>
+
+                <span class="heart" onclick="toggleWishlist(this,'Banana','images/bananaimage.jpeg')">
+                    ❤
+                </span>
+            </div>
+        </div>
+
     </div>
-</div>
- 
-<!-- PRODUCT 2 -->
-<div class="card">
-    <img src="images/appleimage.jpeg" class="product-img">
-    <h3 class="product-name">Apple</h3>
- 
-    <div class="actions">
-        <button onclick="addToCart('Apple','images/appleimage.jpeg',this)">
-            Add Cart
-        </button>
- 
-        <span class="heart"
-        onclick="toggleWishlist(this,'Apple','images/appleimage.jpeg')">
-        ❤
-        </span>
-    </div>
-</div>
- 
-<!-- PRODUCT 3 -->
-<div class="card">
-    <img src="images/bananaimage.jpeg" class="product-img">
-    <h3 class="product-name">Banana</h3>
- 
-    <div class="actions">
-        <button onclick="addToCart('Banana','images/bananaimage.jpeg',this)">
-            Add Cart
-        </button>
- 
-        <span class="heart"
-        onclick="toggleWishlist(this,'Banana','images/bananaimage.jpeg')">
-        ❤
-        </span>
-    </div>
-</div>
- 
-</div>
- <div id="confirmModal" class="modal">
+    <div id="confirmModal" class="modal">
         <div class="modal-box">
             <p id="confirmText">Are you sure?</p>
             <button onclick="confirmYes()">Yes</button>
@@ -185,134 +184,134 @@ th,td{
         </div>
     </div>
 
- 
-<h2>Cart</h2>
-<table id="cartTable">
-<tr>
-<th>S.no</th>
-<th>Name</th>
-<th>Image</th>
-<th>Action</th>
-</tr>
-</table>
- 
- 
-<h2>Wishlist</h2>
-<table id="wishlistTable">
-<tr>
-<th>S.no</th>
-<th>Name</th>
-<th>Image</th>
-<th>Action</th>
-</tr>
-</table>
- 
- 
-<script>
-    let selectedRow=null;
-    let selectedProduct="";
- 
-/* ---------- ADD TO CART ---------- */
-function addToCart(productName,imageSrc,btn){
- 
-    let table=document.getElementById("cartTable");
-    let row=table.insertRow();
- 
-    let cell0=row.insertCell(0);
-    let cell1=row.insertCell(1);
-    let cell2=row.insertCell(2);
-    let cell3=row.insertCell(3);
 
-    cell0.innerText=table.rows.length-1;
+    <h2>Cart</h2>
+    <table id="cartTable">
+        <tr>
+            <th>S.no</th>
+            <th>Name</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </table>
 
-   cell1.innerText=productName;
-    // image
-    let img=document.createElement("img");
-    img.src=imageSrc;
-    img.className="cart-img";
-    cell2.appendChild(img);
 
-    cell3.innerHTML=
-    `<button class="removeBtn"
+    <h2>Wishlist</h2>
+    <table id="wishlistTable">
+        <tr>
+            <th>S.no</th>
+            <th>Name</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+
+    <script>
+        let selectedRow = null;
+        let selectedProduct = "";
+
+        /* ---------- ADD TO CART ---------- */
+        function addToCart(productName, imageSrc, btn) {
+
+            let table = document.getElementById("cartTable");
+            let row = table.insertRow();
+
+            let cell0 = row.insertCell(0);
+            let cell1 = row.insertCell(1);
+            let cell2 = row.insertCell(2);
+            let cell3 = row.insertCell(3);
+
+            cell0.innerText = table.rows.length - 1;
+
+            cell1.innerText = productName;
+            // image
+            let img = document.createElement("img");
+            img.src = imageSrc;
+            img.className = "cart-img";
+            cell2.appendChild(img);
+
+            cell3.innerHTML =
+                `<button class="removeBtn"
      onclick="showConfirm(this,'${productName}')">
      Remove</button>`;
- 
-    // hide add button
-    btn.style.display="none";
-}         
-/* ---------- WISHLIST ---------- */
-function toggleWishlist(el,productName,imageSrc){
- 
-    let table=document.getElementById("wishlistTable");
- 
-    el.classList.toggle("active");
- 
-    if(el.classList.contains("active")){
- 
-        let row=table.insertRow();
-        row.setAttribute("data-product",productName);
- 
-        let cell0=row.insertCell(0);
-        let cell1=row.insertCell(1);
-        let cell2=row.insertCell(2);
-        let cell3=row.insertCell(3);
- 
-        cell0.innerText=table.rows.length-1;
-        let img=document.createElement("img");
-        img.src=imageSrc;
-        img.className="cart-img";
-        cell2.appendChild(img);
- 
-        cell1.innerText=productName;
- 
-        cell3.innerHTML=
-        `<button class ="removeBtn" onclick="showConfirm(this,'${productName}')">
-        Remove</button>`;
-    }
-    else{
-        removeWishlistRow(productName);
-    }
-}
- 
- 
-/* ---------- REMOVE WISHLIST ---------- */
- function showConfirm(btn,productName,action){
-            selectedProduct=productName;
-            selectedRow=btn.parentNode.parentNode;
-            actionType=action;
-            document.getElementById("confirmText").innerText="Remove this product form wishlist?";
-            document.getElementById("confirmModal").style.display="flex";
-        }
-        function confirmYes(){
-                selectedRow.remove();
 
-                //show add button again
-                document.querySelectorAll(".card").forEach(card=>{
-                    if(card.querySelector(".product-name").innerText===selectedProduct){
-                        card.querySelector("button").style.display="inline-block";
-                        updateSerialNumbers("cartTable");
-                    }
-                });
-                document.querySelectorAll(".card").forEach(card=>{
-                    if(card.querySelector(".product-name").innerText===selectedProduct){
-                        card.querySelector(".heart").classList.remove("active");
-                    }
+            // hide add button
+            btn.style.display = "none";
+        }
+        /* ---------- WISHLIST ---------- */
+        function toggleWishlist(el, productName, imageSrc) {
+
+            let table = document.getElementById("wishlistTable");
+
+            el.classList.toggle("active");
+
+            if (el.classList.contains("active")) {
+
+                let row = table.insertRow();
+                row.setAttribute("data-product", productName);
+
+                let cell0 = row.insertCell(0);
+                let cell1 = row.insertCell(1);
+                let cell2 = row.insertCell(2);
+                let cell3 = row.insertCell(3);
+
+                cell0.innerText = table.rows.length - 1;
+                let img = document.createElement("img");
+                img.src = imageSrc;
+                img.className = "cart-img";
+                cell2.appendChild(img);
+
+                cell1.innerText = productName;
+
+                cell3.innerHTML =
+                    `<button class ="removeBtn" onclick="showConfirm(this,'${productName}')">
+        Remove</button>`;
+            }
+            else {
+                removeWishlistRow(productName);
+            }
+        }
+
+
+        /* ---------- REMOVE WISHLIST ---------- */
+        function showConfirm(btn, productName, action) {
+            selectedProduct = productName;
+            selectedRow = btn.parentNode.parentNode;
+            actionType = action;
+            document.getElementById("confirmText").innerText = "Remove this product form wishlist?";
+            document.getElementById("confirmModal").style.display = "flex";
+        }
+        function confirmYes() {
+            selectedRow.remove();
+
+            //show add button again
+            document.querySelectorAll(".card").forEach(card => {
+                if (card.querySelector(".product-name").innerText === selectedProduct) {
+                    card.querySelector("button").style.display = "inline-block";
+                    updateSerialNumbers("cartTable");
                 }
-                );
+            });
+            document.querySelectorAll(".card").forEach(card => {
+                if (card.querySelector(".product-name").innerText === selectedProduct) {
+                    card.querySelector(".heart").classList.remove("active");
+                }
+            }
+            );
             closeModal();
         }
-        function closeModal(){
-            document.getElementById("confirmModal").style.display="none";
+        function closeModal() {
+            document.getElementById("confirmModal").style.display = "none";
         }
 
-function updateSerialNumbers(tableId){
-    let rows=document.querySelectorAll(`#${tableId} tr`);
-    for(let i=1;i<rows.length;i++){
-        rows[i].cells[0].innerText=i;
-    }
-}
-</script>
- 
+        function updateSerialNumbers(tableId) {
+            let rows = document.querySelectorAll(`#${tableId} tr`);
+            for (let i = 1; i < rows.length; i++) {
+                rows[i].cells[0].innerText = i;
+            }
+        }
+    </script>
+
 </body>
+
 </html>
- 
