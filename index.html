@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Search</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Product Search</h1>
+    <p>Start typing to find products</p>
+
+    <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for products..."
+            autocomplete="off"
+    >
+
+    <div id="loadingText" style="display: none;">Searching...</div>
+
+    <div id="searchResults"></div>
+</div>
+
+<script src="js/search.js"></script>
+
+</body>
+</html>
